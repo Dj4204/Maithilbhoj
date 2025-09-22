@@ -1,0 +1,26 @@
+.floating-container {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* पूरे homepage पर फैले */
+  overflow: hidden;
+  pointer-events: none; /* user click block न हो */
+}
+
+.floating-icon {
+  position: absolute;
+  width: 60px;   /* size adjust कर सकते हो */
+  animation: float 6s ease-in-out infinite;
+  opacity: 0.9;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-40px) rotate(10deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
