@@ -7,14 +7,18 @@ function Navbar() {
 
   return (
     <nav className="navbar">
-      <div className="logo">MaithilBhoj</div>
+      {/* Logo */}
+      <div className="logo">BhojWala</div>
 
       {/* Hamburger Button */}
-      <div className="hamburger" onClick={() => setIsOpen(!isOpen)}>
-        <span className={isOpen ? "open" : ""}></span>
-        <span className={isOpen ? "open" : ""}></span>
-        <span className={isOpen ? "open" : ""}></span>
+      <div className={`hamburger ${isOpen ? "active" : ""}`} onClick={() => setIsOpen(!isOpen)}>
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
+
+      {/* Overlay (dark background behind menu) */}
+      <div className={`overlay ${isOpen ? "show" : ""}`} onClick={() => setIsOpen(false)}></div>
 
       {/* Nav Links */}
       <ul className={`nav-links ${isOpen ? "active" : ""}`}>

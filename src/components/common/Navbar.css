@@ -8,6 +8,8 @@
   position: sticky;
   top: 0;
   z-index: 1000;
+  position: relative;
+  overflow-x: hidden; /* ❌ extra space fix */
 }
 
 /* Logo */
@@ -31,11 +33,26 @@
   font-size: 1.1rem;
   font-weight: 600;
   color: white;
-  transition: 0.3s;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background: linear-gradient(90deg, #ff0099, #ffd700);
+  transition: width 0.3s ease;
 }
 
 .nav-links li a:hover {
   color: #ffd700;
+}
+.nav-links li a:hover::after {
+  width: 100%;
 }
 
 /* Hamburger */
@@ -43,41 +60,62 @@
   display: none;
   flex-direction: column;
   cursor: pointer;
-  gap: 5px;
-}
-
-.hamburger span {
-  width: 25px;
-  height: 3px;
-  background: #ffd700;
+  gap: 6px;
+  z-index: 1100;
   transition: 0.3s;
 }
-
-/* Active Hamburger Animation */
-.hamburger .open:nth-child(1) {
-  transform: rotate(45deg) translateY(8px);
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: #ffd700;
+  border-radius: 2px;
+  transition: all 0.4s ease;
 }
-.hamburger .open:nth-child(2) {
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+.hamburger.active span:nth-child(2) {
   opacity: 0;
 }
-.hamburger .open:nth-child(3) {
-  transform: rotate(-45deg) translateY(-8px);
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Overlay (background when menu is open) */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.6);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease;
+  z-index: 900;
+}
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* Mobile Styles */
 @media (max-width: 768px) {
   .nav-links {
-    position: absolute;
-    top: 70px;
+    position: fixed;
+    top: 0;
     right: 0;
-    background: #111;
+    height: 100vh;
+    background: rgba(20, 20, 20, 0.85); /* glassy dark */
+    backdrop-filter: blur(12px); /* glass effect */
     flex-direction: column;
-    gap: 1.5rem;
-    padding: 1.5rem;
-    width: 200px;
-    border-radius: 8px;
+    gap: 2rem;
+    padding: 5rem 2rem;
+    width: 240px;
+    box-shadow: -6px 0 20px rgba(0, 0, 0, 0.6);
     transform: translateX(100%);
-    transition: transform 0.3s ease;
+    transition: transform 0.35s ease;
+    z-index: 1000;
   }
 
   .nav-links.active {

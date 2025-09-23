@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 import "./HomeSvg.css";
 
@@ -38,8 +39,14 @@ function FloatingIcons() {
             opacity: 0,
           }}
           animate={{
-            x: [Math.random() * window.innerWidth - 100, Math.random() * window.innerWidth - 100],
-            y: [Math.random() * window.innerHeight - 100, Math.random() * window.innerHeight - 100],
+            x: [
+              Math.random() * window.innerWidth - 100,
+              Math.random() * window.innerWidth - 100,
+            ],
+            y: [
+              Math.random() * window.innerHeight - 100,
+              Math.random() * window.innerHeight - 100,
+            ],
             opacity: [0, 1, 1, 0],
             rotate: [0, 20, -20, 0],
           }}
@@ -71,6 +78,8 @@ function fireConfetti() {
 }
 
 export default function Home() {
+  const navigate = useNavigate();
+
   const services = [
     { name: "पंडित", icon: "🕉" },
     { name: "टेंट / पंडाल", icon: "⛺" },
@@ -89,6 +98,11 @@ export default function Home() {
     { name: "बैंड बाजा", icon: "🥁" },
   ];
 
+  const handleJoinClick = () => {
+    fireConfetti();
+    setTimeout(() => navigate("/contact"), 1000);
+  };
+
   return (
     <main className="home-page">
       <section className="hero-dark">
@@ -101,19 +115,24 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
         >
-          <svg viewBox="0 0 1000 160" className="hero-svg-text">
+          <svg viewBox="0 0 1000 200" className="hero-svg-text">
             <defs>
+              {/* Main gradient for underline */}
               <linearGradient id="gradStroke" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="#ff0099" />
+                <stop offset="50%" stopColor="#ff33cc" />
                 <stop offset="100%" stopColor="#8a3ffc" />
               </linearGradient>
             </defs>
-            <text x="50%" y="55%" textAnchor="middle" className="svg-headline">
-              मैथिल भोज — हर आयोजन एक जगह
+
+            <text x="50%" y="50%" textAnchor="middle" className="svg-headline">
+              BHOJ WALA — हर आयोजन एक जगह
             </text>
+
+            {/* Main Underline */}
             <motion.path
               className="svg-underline"
-              d="M120 120 C250 70, 400 140, 500 110 C620 80, 740 140, 880 120"
+              d="M120 150 C250 100, 400 170, 500 140 C620 110, 740 170, 880 150"
               fill="none"
               stroke="url(#gradStroke)"
               strokeLinecap="round"
@@ -121,6 +140,14 @@ export default function Home() {
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
               transition={{ duration: 2, ease: "easeInOut", delay: 0.5 }}
+            />
+
+            {/* Spark Overlay ✨ */}
+            <motion.path
+              className="spark-line"
+              d="M120 150 C250 100, 400 170, 500 140 C620 110, 740 170, 880 150"
+              fill="none"
+              stroke="gold"
             />
           </svg>
         </motion.div>
@@ -133,7 +160,7 @@ export default function Home() {
           transition={{ duration: 1, delay: 0.4 }}
         >
           <p className="lead">
-            <strong className="floating-keyword">मैथिल भोज</strong> एक{" "}
+            <strong className="floating-keyword">BHOJ WALA</strong> एक{" "}
             <span className="floating-keyword">डिजिटल प्लेटफ़ॉर्म</span> है जहाँ{" "}
             <span className="floating-keyword">शादी</span>,{" "}
             <span className="floating-keyword">मुंडन</span>,{" "}
@@ -178,9 +205,9 @@ export default function Home() {
               className="cta-primary"
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.95 }}
-              onClick={fireConfetti}
+              onClick={handleJoinClick}
             >
-              🤝 हमसे जुड़ें
+              🤝 Join BhojWala
             </motion.button>
           </div>
         </motion.div>

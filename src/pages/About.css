@@ -234,3 +234,84 @@
 .direct-contact li {
   margin: 0.5rem 0;
 }
+/* Hero shimmering */
+.shimmer-text {
+  background: linear-gradient(90deg, #ffd700, #ffae00, #ff6a00, #ffd700);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 300% center; }
+}
+
+/* Hero CTA Button */
+.hero-cta {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.8rem 2rem;
+  background: linear-gradient(90deg, #ffae00, #ff6a00);
+  border-radius: 50px;
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(255, 150, 0, 0.5);
+  transition: 0.3s;
+}
+.hero-cta:hover {
+  background: linear-gradient(90deg, #ffd700, #ffae00);
+  box-shadow: 0 0 20px gold;
+}
+
+/* Glassmorphism intro cards */
+.intro-card {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.intro-card:hover {
+  transform: translateY(-8px) rotate(1deg);
+  box-shadow: 0 6px 20px rgba(255, 200, 0, 0.5);
+}
+
+/* Roadmap timeline */
+.roadmap-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+  max-width: 600px;
+  margin: auto;
+}
+.roadmap-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: linear-gradient(180deg, #ffae00, #ff6a00);
+  transform: translateX(-50%);
+}
+.roadmap-step {
+  position: relative;
+  width: 45%;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: #222;
+  color: #ddd;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+.roadmap-step:nth-child(odd) {
+  align-self: flex-start;
+}
+.roadmap-step:nth-child(even) {
+  align-self: flex-end;
+}
+.roadmap-step h3 {
+  color: #ffae00;
+}

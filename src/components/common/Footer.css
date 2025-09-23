@@ -89,3 +89,30 @@ padding-top: 1rem;
 font-size: 0.9rem;
 color: #aaa;
 }
+
+/* Social Icons */
+.footer-social {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.social-icon {
+  font-size: 1.8rem;
+  color: #fff;
+  transition: transform 0.3s, color 0.3s, text-shadow 0.3s;
+}
+
+.social-icon:hover {
+  transform: scale(1.2);
+}
+
+.social-icon.whatsapp:hover {
+  color: #25d366;
+  text-shadow: 0 0 10px #25d366;
+}
+
+.social-icon.instagram:hover {
+  color: #e4405f;
+  text-shadow: 0 0 10px #e4405f;
+}
